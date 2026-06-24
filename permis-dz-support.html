@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>permis dz — الدعم الرسمي | تعلّم السياقة وقوانين المرور في الجزائر</title>
+<meta name="description" content="الموقع الرسمي للدعم الفني لتطبيق permis dz: تعلّم علامات المرور وقوانين السير، تدرّب باختبارات تجريبية، وتواصل مع فريق الدعم عبر تيليجرام أو البريد الإلكتروني.">
+<meta property="og:title" content="permis dz — الدعم الرسمي">
+<meta property="og:description" content="تعلّم قوانين المرور واستعد لامتحان رخصة السياقة في الجزائر.">
+<meta property="og:image" content="https://play-lh.googleusercontent.com/upql71VeqvHxY1Tb4x6xWOJ6sX_0tS3LxzmUZxbHpaHa7Xehit3UlJMVP-lAkddr8VoTQA9cDJwQsUW0aPdlmg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%2315181c'/%3E%3Cpath d='M13 29V11h7.5c4 0 6.5 2.3 6.5 6s-2.5 6-6.5 6H17v6H13Zm4-9h3c1.8 0 3-1 3-3s-1.2-3-3-3h-3v6Z' fill='%23f5b700'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --asphalt:#15181c;
+    --asphalt-2:#1f242b;
+    --asphalt-3:#2a313a;
+    --concrete:#eae6da;
+    --concrete-2:#dcd7c8;
+    --ink:#15181c;
+    --paper:#f3f0e7;
+    --line-yellow:#f5b700;
+    --go-green:#1f9d6b;
+    --go-green-deep:#157a52;
+    --stop-red:#e14b4b;
+    --muted:#8d9099;
+    --muted-dark:#6e7280;
+    --radius:18px;
+    --maxw:1140px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--asphalt);
+    color:var(--paper);
+    font-family:'IBM Plex Sans Arabic', sans-serif;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{
+    font-family:'Tajawal','IBM Plex Sans Arabic',sans-serif;
+    font-weight:900;
+    margin:0;
+    line-height:1.25;
+  }
+  p{margin:0;}
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  ul{margin:0; padding:0; list-style:none;}
+  .mono{font-family:'JetBrains Mono', monospace;}
+
+  :focus-visible{
+    outline:3px solid var(--line-yellow);
+    outline-offset:3px;
+    border-radius:6px;
+  }
+
+  .wrap{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 24px;
+  }
+  section{position:relative; padding:96px 0;}
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:.06em;
+    font-weight:700;
+    color:var(--asphalt);
+    background:var(--line-yellow);
+    padding:6px 14px 6px 14px;
+    border-radius:4px;
+    text-transform:uppercase;
+  }
+  .eyebrow::before{
+    content:"";
+    width:8px; height:8px;
+    background:var(--asphalt);
+    border-radius:50%;
+    flex:none;
+  }
+
+  /* ---------- decorative road rail (signature element) ---------- */
+  .road-rail{
+    position:fixed;
+    inset-inline-start:28px;
+    top:0;
+    bottom:0;
+    width:2px;
+    background-image:repeating-linear-gradient(to bottom, var(--line-yellow) 0 22px, transparent 22px 40px);
+    opacity:.35;
+    z-index:1;
+    pointer-events:none;
+  }
+  .road-rail .cats-eye{
+    position:absolute;
+    inset-inline-start:-5px;
+    width:12px; height:12px;
+    border-radius:50%;
+    background:var(--line-yellow);
+    box-shadow:0 0 12px 2px rgba(245,183,0,.65);
+    animation:drift 9s linear infinite;
+  }
+  .road-rail .cats-eye:nth-child(2){animation-delay:3s;}
+  .road-rail .cats-eye:nth-child(3){animation-delay:6s;}
+  @keyframes drift{
+    0%{ top:-5%; opacity:0;}
+    8%{opacity:1;}
+    92%{opacity:1;}
+    100%{ top:105%; opacity:0;}
+  }
+  @media (max-width:1023px){ .road-rail{display:none;} }
+  @media (prefers-reduced-motion:reduce){
+    .road-rail .cats-eye{animation:none; display:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter:blur(14px) saturate(160%);
+    background:rgba(21,24,28,.78);
+    border-bottom:1px solid rgba(243,240,231,.08);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 0;
+  }
+  .brand{display:flex; align-items:center; gap:10px; font-weight:800; font-size:19px;}
+  .brand .logo-mark{width:34px; height:34px; border-radius:9px; flex:none;}
+  .nav-links{display:flex; gap:28px; font-size:14.5px; font-weight:600; color:var(--muted);}
+  .nav-links a:hover{color:var(--paper);}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:12px 22px;
+    border-radius:10px;
+    font-weight:700;
+    font-size:14.5px;
+    border:2px solid transparent;
+    cursor:pointer;
+    transition:transform .15s ease, filter .15s ease;
+    white-space:nowrap;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--go-green); color:#06150f;}
+  .btn-primary:hover{filter:brightness(1.08);}
+  .btn-ghost{background:transparent; border-color:rgba(243,240,231,.25); color:var(--paper);}
+  .btn-ghost:hover{border-color:var(--line-yellow);}
+  .btn-sm{padding:9px 16px; font-size:13.5px;}
+  @media (max-width:760px){ .nav-links{display:none;} }
+
+  /* ---------- hero ---------- */
+  .hero{padding-top:64px; padding-bottom:60px;}
+  .hero-grid{
+    display:flex; align-items:center; gap:56px;
+    flex-wrap:wrap;
+  }
+  .hero-text{flex:1 1 460px; min-width:320px;}
+  .hero-text h1{font-size:clamp(34px,5vw,56px); margin-top:18px;}
+  .hero-text h1 .accent{color:var(--line-yellow);}
+  .hero-sub{
+    margin-top:20px; max-width:520px; font-size:17px; color:#cfcabb;
+  }
+  .hero-cta{display:flex; gap:14px; margin-top:32px; flex-wrap:wrap;}
+
+  .stat-strip{
+    display:flex; gap:18px; margin-top:44px; flex-wrap:wrap;
+  }
+  .stat{
+    background:var(--asphalt-2);
+    border:1px solid rgba(243,240,231,.08);
+    border-radius:12px;
+    padding:12px 18px;
+    min-width:90px;
+  }
+  .stat .num{font-family:'JetBrains Mono',monospace; font-weight:700; font-size:22px; color:var(--line-yellow);}
+  .stat .lbl{font-size:12px; color:var(--muted); margin-top:2px;}
+
+  .hero-visual{flex:1 1 380px; min-width:300px; display:flex; justify-content:center;}
+  .road-art{width:100%; max-width:420px;}
+
+  /* ---------- light sections ---------- */
+  .light{
+    background:var(--concrete);
+    color:var(--ink);
+  }
+  .light .muted{color:var(--muted-dark);}
+  .section-head{max-width:560px; margin-bottom:48px;}
+  .section-head h2{font-size:clamp(26px,3.4vw,38px);}
+  .section-head p{margin-top:12px; font-size:15.5px; color:var(--muted-dark);}
+
+  .badge-update{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'JetBrains Mono',monospace; font-size:12.5px; font-weight:700;
+    background:var(--asphalt); color:var(--line-yellow);
+    padding:7px 14px; border-radius:20px; margin-bottom:28px;
+  }
+  .badge-update::before{content:"●"; color:var(--go-green); font-size:10px;}
+
+  .feature-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:22px;
+  }
+  @media (max-width:860px){ .feature-grid{grid-template-columns:1fr;} }
+  .feature-card{
+    background:var(--paper);
+    border:2px solid var(--asphalt);
+    border-radius:var(--radius);
+    padding:28px 24px;
+    position:relative;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .feature-card:hover{transform:translateY(-4px); box-shadow:0 16px 30px -18px rgba(21,24,28,.35);}
+  .feature-card .icon-plate{
+    width:52px; height:52px;
+    border-radius:12px;
+    background:var(--asphalt);
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:18px;
+  }
+  .feature-card .icon-plate svg{width:26px; height:26px; stroke:var(--line-yellow);}
+  .feature-card h3{font-size:19px;}
+  .feature-card p{margin-top:10px; font-size:14.5px; color:var(--muted-dark);}
+
+  /* ---------- screenshots ---------- */
+  .dark{background:var(--asphalt);}
+  .filmstrip{
+    display:flex; gap:18px; overflow-x:auto; padding:6px 0 18px;
+    scroll-snap-type:x mandatory;
+  }
+  .filmstrip::-webkit-scrollbar{height:8px;}
+  .filmstrip::-webkit-scrollbar-thumb{background:var(--asphalt-3); border-radius:8px;}
+  .phone-frame{
+    flex:none; scroll-snap-align:start;
+    width:230px; height:460px;
+    border-radius:32px;
+    border:7px solid var(--asphalt-2);
+    overflow:hidden;
+    box-shadow:0 18px 40px -16px rgba(0,0,0,.6);
+    background:var(--asphalt-2);
+    position:relative;
+    transition:transform .25s ease;
+  }
+  .phone-frame:hover{transform:translateY(-6px);}
+  .phone-notch{
+    position:absolute; top:10px; inset-inline-start:50%;
+    transform:translateX(50%);
+    width:54px; height:7px;
+    border-radius:6px;
+    background:rgba(0,0,0,.35);
+    z-index:2;
+  }
+  .phone-screen{
+    width:100%; height:100%;
+    padding:34px 18px 20px;
+    display:flex; flex-direction:column;
+    gap:14px;
+  }
+  .screen-light{background:var(--paper); color:var(--ink);}
+  .screen-dark{background:var(--asphalt); color:var(--paper);}
+  .screen-top{display:flex; align-items:center; gap:8px;}
+  .screen-tag{
+    font-family:'JetBrains Mono',monospace; font-size:10.5px; font-weight:700;
+    background:var(--asphalt); color:var(--line-yellow);
+    padding:4px 10px; border-radius:12px;
+  }
+  .screen-tag.tag-dark{background:rgba(245,183,0,.15); color:var(--line-yellow);}
+  .screen-title{font-size:17px; margin-top:2px;}
+  .screen-title.light{color:var(--paper);}
+  .sign-tile{
+    align-self:center; width:80px; height:80px; border-radius:18px;
+    background:#fff; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 8px 18px -8px rgba(0,0,0,.35); margin-top:6px;
+  }
+  .screen-caption{font-size:12.5px; text-align:center; color:var(--muted-dark);}
+  .screen-dark .screen-caption{color:var(--muted);}
+  .progress-track{
+    width:100%; height:8px; border-radius:6px; background:var(--concrete-2); overflow:hidden; margin-top:auto;
+  }
+  .progress-track.dark{background:var(--asphalt-3);}
+  .progress-fill{height:100%; background:var(--go-green); border-radius:6px;}
+  .screen-cta{
+    text-align:center; background:var(--go-green); color:#06150f;
+    font-weight:700; font-size:13.5px; padding:11px; border-radius:10px;
+  }
+  .quiz-sign{align-self:center; margin-top:4px;}
+  .option-pill{
+    background:var(--asphalt-2); border:1px solid rgba(243,240,231,.12);
+    border-radius:10px; padding:11px 14px; font-size:13px; display:flex; align-items:center; justify-content:space-between;
+  }
+  .option-pill.correct{
+    background:rgba(31,157,107,.18); border-color:var(--go-green); color:var(--go-green);
+    font-weight:700;
+  }
+  .score-ring{position:relative; display:flex; align-items:center; justify-content:center; margin-top:6px;}
+  .score-num{
+    position:absolute; font-family:'JetBrains Mono',monospace; font-weight:700; font-size:22px; color:var(--ink);
+  }
+  .pass-badge{
+    background:rgba(31,157,107,.15); color:var(--go-green-deep); font-weight:700; font-size:12.5px;
+    padding:6px 16px; border-radius:20px; margin-top:4px;
+  }
+  .home-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:auto;}
+  .home-tile{
+    background:var(--asphalt-2); border:1px solid rgba(243,240,231,.1);
+    border-radius:12px; padding:14px 10px; display:flex; flex-direction:column; align-items:center; gap:8px;
+    font-size:11.5px; text-align:center;
+  }
+
+  /* ---------- testimonial ---------- */
+  .testimonial{
+    background:var(--asphalt-2);
+    border:1px solid rgba(243,240,231,.08);
+    border-radius:var(--radius);
+    padding:36px 32px;
+    display:flex; align-items:center; gap:28px; flex-wrap:wrap;
+  }
+  .stars{color:var(--line-yellow); font-size:20px; letter-spacing:2px;}
+  .testimonial blockquote{
+    margin:14px 0 0; font-size:18px; font-weight:500; max-width:600px;
+  }
+  .testimonial cite{display:block; margin-top:12px; font-size:13.5px; color:var(--muted); font-style:normal;}
+  .rating-block{
+    text-align:center; flex:none;
+    border-inline-start:1px solid rgba(243,240,231,.12);
+    padding-inline-start:28px;
+  }
+  .rating-block .num{font-family:'JetBrains Mono',monospace; font-size:42px; font-weight:700; color:var(--line-yellow);}
+  @media (max-width:640px){ .rating-block{border:none; padding-inline-start:0;} }
+
+  /* ---------- support / contact ---------- */
+  .contact-grid{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:20px;
+  }
+  @media (max-width:760px){ .contact-grid{grid-template-columns:1fr;} }
+  .contact-card{
+    background:var(--paper);
+    border:1px solid var(--concrete-2);
+    border-radius:var(--radius);
+    padding:24px;
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    flex-wrap:wrap;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .contact-card:hover{transform:translateY(-3px); box-shadow:0 14px 26px -16px rgba(21,24,28,.3);}
+  .contact-card .meta{display:flex; align-items:center; gap:14px;}
+  .contact-card .ico{
+    width:46px; height:46px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--asphalt); flex:none;
+  }
+  .contact-card .ico svg{width:22px; height:22px;}
+  .contact-card .role{font-size:12.5px; color:var(--muted-dark); font-weight:600;}
+  .contact-card .value{font-family:'JetBrains Mono',monospace; font-weight:700; font-size:15px; margin-top:2px;}
+
+  /* ---------- developer card ---------- */
+  .dev-card{
+    background:var(--asphalt);
+    border:2px dashed rgba(245,183,0,.4);
+    border-radius:var(--radius);
+    padding:32px;
+    color:var(--paper);
+    display:flex; gap:32px; flex-wrap:wrap; align-items:flex-start;
+  }
+  .dev-card .dev-id{flex:1 1 220px;}
+  .dev-card .dev-id h3{font-size:22px;}
+  .dev-card .dev-id .country{margin-top:6px; color:var(--muted); font-size:14px;}
+  .dev-list{flex:2 1 320px; display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  @media (max-width:560px){ .dev-list{grid-template-columns:1fr;} }
+  .dev-list dt{font-size:12px; font-family:'JetBrains Mono',monospace; color:var(--line-yellow); text-transform:uppercase; letter-spacing:.04em;}
+  .dev-list dd{margin:6px 0 0; font-size:14.5px; word-break:break-word;}
+  .dev-list a{text-decoration:underline; text-decoration-color:var(--go-green);}
+
+  /* ---------- faq ---------- */
+  details{
+    background:var(--paper);
+    border:1px solid var(--concrete-2);
+    border-radius:14px;
+    padding:18px 22px;
+    margin-bottom:12px;
+  }
+  summary{
+    font-weight:700; font-size:15.5px; cursor:pointer;
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    list-style:none;
+  }
+  summary::-webkit-details-marker{display:none;}
+  summary::after{
+    content:"+";
+    font-family:'JetBrains Mono',monospace;
+    font-size:18px; color:var(--go-green-deep); flex:none;
+  }
+  details[open] summary::after{content:"–";}
+  details p{margin-top:12px; font-size:14.5px; color:var(--muted-dark);}
+
+  /* ---------- footer ---------- */
+  footer{
+    background:var(--asphalt-2);
+    padding:48px 0 32px;
+    border-top:1px solid rgba(243,240,231,.08);
+  }
+  .footer-row{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:18px;
+  }
+  .footer-links{display:flex; gap:22px; font-size:13.5px; color:var(--muted); flex-wrap:wrap;}
+  .footer-links a:hover{color:var(--line-yellow);}
+  .footer-note{margin-top:24px; font-size:12.5px; color:var(--muted); text-align:center;}
+
+  .section-anchor{position:relative; top:-80px; visibility:hidden;}
+</style>
+</head>
+<body>
+
+<div class="road-rail" aria-hidden="true">
+  <span class="cats-eye"></span>
+  <span class="cats-eye"></span>
+  <span class="cats-eye"></span>
+</div>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">
+      <svg class="logo-mark" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="40" height="40" rx="11" fill="#15181c"/>
+        <path d="M13 29V11h7.5c4 0 6.5 2.3 6.5 6s-2.5 6-6.5 6H17v6H13Zm4-9h3c1.8 0 3-1 3-3s-1.2-3-3-3h-3v6Z" fill="#f5b700"/>
+      </svg>
+      <span>permis dz</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#features">المميزات</a>
+      <a href="#screens">لقطات</a>
+      <a href="#faq">الأسئلة الشائعة</a>
+      <a href="#contact">تواصل معنا</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="https://play.google.com/store/apps/details?id=dz.fynex" target="_blank" rel="noopener">نزّل الآن</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <span class="eyebrow">تطبيق تعليمي · الجزائر</span>
+        <h1>حضّر رخصتك<br><span class="accent">بثقة، من البداية للنجاح</span></h1>
+        <p class="hero-sub">
+          permis dz يرافقك خطوة بخطوة لتعلّم علامات المرور وقوانين السير،
+          ويدرّبك باختبارات تجريبية واقعية، حتى تصل إلى يوم الامتحان جاهزًا تمامًا.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=dz.fynex" target="_blank" rel="noopener">
+            ⬇ نزّل من Google Play
+          </a>
+          <a class="btn btn-ghost" href="#contact">تواصل عبر تيليجرام</a>
+        </div>
+
+        <div class="stat-strip">
+          <div class="stat"><div class="num">5.0★</div><div class="lbl">تقييم المستخدمين</div></div>
+          <div class="stat"><div class="num">11</div><div class="lbl">مراجعة</div></div>
+          <div class="stat"><div class="num">+50</div><div class="lbl">تنزيل</div></div>
+          <div class="stat"><div class="num">تعليم</div><div class="lbl">الفئة</div></div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <svg class="road-art" viewBox="0 0 420 460" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#20242b"/>
+              <stop offset="1" stop-color="#15181c"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="420" height="460" rx="28" fill="url(#sky)"/>
+          <!-- road -->
+          <polygon points="170,40 250,40 360,420 60,420" fill="#2a313a"/>
+          <polygon points="170,40 250,40 360,420 60,420" fill="none" stroke="#3a424c" stroke-width="2"/>
+          <!-- dashed centre line -->
+          <line x1="210" y1="60" x2="210" y2="410" stroke="#f5b700" stroke-width="6" stroke-dasharray="18 22"/>
+          <!-- sign posts -->
+          <g>
+            <rect x="62" y="250" width="4" height="90" fill="#6e7280"/>
+            <rect x="38" y="222" width="52" height="38" rx="6" fill="#e14b4b"/>
+            <polygon points="64,228 78,250 50,250" fill="#f3f0e7"/>
+          </g>
+          <g>
+            <rect x="352" y="190" width="4" height="70" fill="#6e7280"/>
+            <circle cx="354" cy="172" r="24" fill="#1f9d6b"/>
+            <path d="M344 172 l7 7 l14 -16" stroke="#0d1f17" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <!-- app icon badge -->
+          <circle cx="210" cy="100" r="46" fill="#15181c" stroke="#f5b700" stroke-width="3"/>
+          <g transform="translate(187,77) scale(1.15)">
+            <path d="M13 29V11h7.5c4 0 6.5 2.3 6.5 6s-2.5 6-6.5 6H17v6H13Zm4-9h3c1.8 0 3-1 3-3s-1.2-3-3-3h-3v6Z" fill="#f5b700"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="light" id="features">
+    <span class="section-anchor" id="features-a"></span>
+    <div class="wrap">
+      <span class="badge-update">آخر تحديث: 21 جوان 2026</span>
+      <div class="section-head">
+        <h2>لماذا permis dz؟</h2>
+        <p>كل ما تحتاجه لتجاوز امتحان رخصة السياقة، في مكان واحد وبأسلوب مبسّط.</p>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="icon-plate">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 20 2 20"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="16" x2="12" y2="16.5"/></svg>
+          </div>
+          <h3>علامات المرور</h3>
+          <p>تعرّف على جميع علامات الطريق ومعانيها بشرح مبسّط ومصوّر يسهّل عليك الحفظ والفهم.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon-plate">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </div>
+          <h3>قوانين السير</h3>
+          <p>تعلّم القواعد والقوانين المرورية المعمول بها في الجزائر بطريقة واضحة ومنظّمة حسب المحاور.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon-plate">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <h3>اختبارات تجريبية</h3>
+          <p>اختبر مستواك بأسئلة تحاكي امتحان السياقة الحقيقي، وتابع تطوّر نتائجك مع كل محاولة.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREENSHOTS -->
+  <section class="dark" id="screens">
+    <span class="section-anchor" id="screens-a"></span>
+    <div class="wrap">
+      <div class="section-head">
+        <h2>تجربة الاستخدام داخل التطبيق</h2>
+        <p style="color:#a9acb3;">معاينة لأهم واجهات permis dz: الدروس، الاختبارات التجريبية، والنتائج.</p>
+      </div>
+      <div class="filmstrip">
+
+        <!-- Screen 1: Lesson -->
+        <div class="phone-frame" role="img" aria-label="معاينة شاشة الدرس: علامات المنع مع شريط تقدم">
+          <div class="phone-notch"></div>
+          <div class="phone-screen screen-light">
+            <div class="screen-top">
+              <span class="screen-tag">الدرس 3 من 12</span>
+            </div>
+            <h4 class="screen-title">علامات المنع</h4>
+            <div class="sign-tile">
+              <svg viewBox="0 0 24 24" width="46" height="46"><circle cx="12" cy="12" r="10" fill="#fff" stroke="#e14b4b" stroke-width="2.4"/><line x1="6" y1="6" x2="18" y2="18" stroke="#e14b4b" stroke-width="2.4" stroke-linecap="round"/></svg>
+            </div>
+            <p class="screen-caption">يمنع الوقوف والتوقف في هذه المنطقة</p>
+            <div class="progress-track"><div class="progress-fill" style="width:55%;"></div></div>
+            <div class="screen-cta">متابعة</div>
+          </div>
+        </div>
+
+        <!-- Screen 2: Quiz -->
+        <div class="phone-frame" role="img" aria-label="معاينة شاشة اختبار تجريبي مع خيارات إجابة">
+          <div class="phone-notch"></div>
+          <div class="phone-screen screen-dark">
+            <div class="screen-top">
+              <span class="screen-tag tag-dark">سؤال 4 / 20</span>
+            </div>
+            <h4 class="screen-title light">ما معنى هذه العلامة؟</h4>
+            <div class="quiz-sign">
+              <svg viewBox="0 0 24 24" width="40" height="40"><polygon points="12 2 22 20 2 20" fill="#f5b700"/><line x1="12" y1="9" x2="12" y2="13" stroke="#15181c" stroke-width="2"/><circle cx="12" cy="16" r="1.1" fill="#15181c"/></svg>
+            </div>
+            <div class="option-pill">تقاطع خطر أمامك</div>
+            <div class="option-pill correct">انتباه عام للخطر <span>✓</span></div>
+            <div class="option-pill">منطقة مدرسية</div>
+          </div>
+        </div>
+
+        <!-- Screen 3: Results -->
+        <div class="phone-frame" role="img" aria-label="معاينة شاشة النتائج بنسبة نجاح 92 بالمئة">
+          <div class="phone-notch"></div>
+          <div class="phone-screen screen-light" style="align-items:center; text-align:center;">
+            <div class="screen-top" style="justify-content:center;">
+              <span class="screen-tag">نتيجتك</span>
+            </div>
+            <div class="score-ring">
+              <svg viewBox="0 0 100 100" width="120" height="120">
+                <circle cx="50" cy="50" r="42" fill="none" stroke="#dcd7c8" stroke-width="10"/>
+                <circle cx="50" cy="50" r="42" fill="none" stroke="#1f9d6b" stroke-width="10" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="24" transform="rotate(-90 50 50)"/>
+              </svg>
+              <div class="score-num">92%</div>
+            </div>
+            <div class="pass-badge">ناجح ✓</div>
+            <p class="screen-caption">أنت جاهز لامتحان السياقة الحقيقي!</p>
+          </div>
+        </div>
+
+        <!-- Screen 4: Home -->
+        <div class="phone-frame" role="img" aria-label="معاينة الشاشة الرئيسية مع وحدات الدروس وشريط التقدم">
+          <div class="phone-notch"></div>
+          <div class="phone-screen screen-dark">
+            <div class="screen-top">
+              <span class="screen-tag tag-dark">أهلاً بك 👋</span>
+            </div>
+            <h4 class="screen-title light">تقدمك العام</h4>
+            <div class="progress-track dark" style="margin-top:4px;"><div class="progress-fill" style="width:68%;"></div></div>
+            <div class="home-grid">
+              <div class="home-tile">
+                <svg viewBox="0 0 24 24" width="20" height="20"><polygon points="12 2 22 20 2 20" fill="#f5b700"/></svg>
+                <span>علامات المرور</span>
+              </div>
+              <div class="home-tile">
+                <svg viewBox="0 0 24 24" width="20" height="20"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="#1f9d6b" stroke-width="2"/></svg>
+                <span>قوانين السير</span>
+              </div>
+              <div class="home-tile">
+                <svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="9" fill="none" stroke="#e14b4b" stroke-width="2"/></svg>
+                <span>اختبارات</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="testimonial" style="margin-top:48px;">
+        <div>
+          <div class="stars">★★★★★</div>
+          <blockquote>"تطبيق رائع ساعدني فعلًا على فهم قوانين السياقة في الجزائر بشكل واضح وسهل."</blockquote>
+          <cite>— أحد مستخدمي permis dz على Google Play</cite>
+        </div>
+        <div class="rating-block">
+          <div class="num">5.0</div>
+          <div style="font-size:12.5px; color:var(--muted); margin-top:4px;">من 11 مراجعة</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUPPORT / CONTACT -->
+  <section class="light" id="contact">
+    <span class="section-anchor" id="contact-a"></span>
+    <div class="wrap">
+      <div class="section-head">
+        <h2>الدعم والتواصل</h2>
+        <p>عندك سؤال، مشكلة تقنية، أو اقتراح؟ تواصل معنا مباشرة، نحن هنا للمساعدة.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <div class="meta">
+            <div class="ico" style="background:var(--go-green);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#06150f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 6c0-1.1-.9-2-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6Z"/><path d="m22 6-10 7L2 6"/></svg>
+            </div>
+            <div>
+              <div class="role">البريد الإلكتروني للدعم</div>
+              <div class="value">permisdz.support@gmail.com</div>
+            </div>
+          </div>
+          <a class="btn btn-ghost btn-sm" style="border-color:var(--asphalt); color:var(--ink);" href="mailto:permisdz.support@gmail.com">إرسال بريد</a>
+        </div>
+
+        <div class="contact-card">
+          <div class="meta">
+            <div class="ico" style="background:#229ED9;">
+              <svg viewBox="0 0 24 24" fill="#fff"><path d="M21.5 3.5 2.7 11.1c-1.1.45-1.1 1.1-.2 1.4l4.7 1.5 1.8 5.6c.2.6.5.7 1 .35l2.6-2 4.6 3.4c.7.5 1.2.25 1.4-.55l3.3-15.1c.3-1.1-.4-1.6-1.4-1.2Z"/></svg>
+            </div>
+            <div>
+              <div class="role">تيليجرام — الدعم العام</div>
+              <div class="value">@z_er_2</div>
+            </div>
+          </div>
+          <a class="btn btn-ghost btn-sm" style="border-color:var(--asphalt); color:var(--ink);" href="https://t.me/z_er_2" target="_blank" rel="noopener">فتح المحادثة</a>
+        </div>
+
+        <div class="contact-card">
+          <div class="meta">
+            <div class="ico" style="background:#229ED9;">
+              <svg viewBox="0 0 24 24" fill="#fff"><path d="M21.5 3.5 2.7 11.1c-1.1.45-1.1 1.1-.2 1.4l4.7 1.5 1.8 5.6c.2.6.5.7 1 .35l2.6-2 4.6 3.4c.7.5 1.2.25 1.4-.55l3.3-15.1c.3-1.1-.4-1.6-1.4-1.2Z"/></svg>
+            </div>
+            <div>
+              <div class="role">تيليجرام — فريق التطوير</div>
+              <div class="value">@f_a_d_i_2007</div>
+            </div>
+          </div>
+          <a class="btn btn-ghost btn-sm" style="border-color:var(--asphalt); color:var(--ink);" href="https://t.me/f_a_d_i_2007" target="_blank" rel="noopener">فتح المحادثة</a>
+        </div>
+
+        <div class="contact-card">
+          <div class="meta">
+            <div class="ico" style="background:var(--asphalt);">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#f5b700" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+            </div>
+            <div>
+              <div class="role">سياسة الخصوصية</div>
+              <div class="value" style="font-size:13.5px;">لا تتم مشاركة بياناتك مع أي طرف</div>
+            </div>
+          </div>
+          <a class="btn btn-ghost btn-sm" style="border-color:var(--asphalt); color:var(--ink);" href="https://sites.google.com/view/privacy-policy--this-applicati/accueil" target="_blank" rel="noopener">عرض السياسة</a>
+        </div>
+      </div>
+
+      <!-- DEVELOPER ACCOUNT -->
+      <div class="dev-card" style="margin-top:32px;">
+        <div class="dev-id">
+          <span class="eyebrow" style="background:var(--line-yellow);">حساب المطوّر</span>
+          <h3 style="margin-top:14px;">فينكس</h3>
+          <div class="mono" style="font-size:11px; letter-spacing:.16em; color:var(--line-yellow); margin-top:4px;">FYNEX</div>
+          <div class="country" style="margin-top:8px;">🇩🇿 الجزائر — مطوّر تطبيقات أندرويد</div>
+        </div>
+        <dl class="dev-list">
+          <div>
+            <dt>البريد الإلكتروني</dt>
+            <dd><a href="mailto:fynex8550@gmail.com">fynex8550@gmail.com</a></dd>
+          </div>
+          <div>
+            <dt>صفحة المطوّر على Google Play</dt>
+            <dd><a href="https://play.google.com/store/apps/developer?id=fyniex" target="_blank" rel="noopener">عرض كل التطبيقات</a></dd>
+          </div>
+          <div>
+            <dt>الموقع الرسمي</dt>
+            <dd><a href="https://fynex8550-cloud.github.io" target="_blank" rel="noopener">fynex8550-cloud.github.io</a></dd>
+          </div>
+          <div>
+            <dt>رابط التطبيق على المتجر</dt>
+            <dd><a href="https://play.google.com/store/apps/details?id=dz.fynex" target="_blank" rel="noopener">play.google.com — permis dz</a></dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="dark" id="faq">
+    <span class="section-anchor" id="faq-a"></span>
+    <div class="wrap" style="max-width:760px;">
+      <div class="section-head">
+        <h2>الأسئلة الشائعة</h2>
+        <p style="color:#a9acb3;">إجابات سريعة على الأسئلة الأكثر تكرارًا حول التطبيق والدعم.</p>
+      </div>
+
+      <details open>
+        <summary>هل التطبيق مجاني؟</summary>
+        <p>نعم، permis dz مجاني بالكامل للتحميل والاستخدام، ويحتوي على إعلانات تساعد على استمراريته وتطويره.</p>
+      </details>
+      <details>
+        <summary>كيف أتواصل مع فريق الدعم؟</summary>
+        <p>يمكنك التواصل معنا مباشرة عبر حسابَي تيليجرام (z_er_2@ أو f_a_d_i_2007@) أو عبر البريد الإلكتروني permisdz.support@gmail.com، ونحرص على الرد في أقرب وقت ممكن.</p>
+      </details>
+      <details>
+        <summary>من هو المطوّر المسؤول عن التطبيق؟</summary>
+        <p>تطبيق permis dz من تطوير فينكس (Fynex) من الجزائر. يمكنك الاطلاع على باقي تطبيقاته من رابط حساب المطوّر أعلاه.</p>
+      </details>
+      <details>
+        <summary>هل بياناتي الشخصية في أمان؟</summary>
+        <p>نعم. حسب معلومات الخصوصية المصرّح بها على Google Play، لا يقوم التطبيق بجمع بيانات شخصية ولا تتم مشاركة أي بيانات مع أطراف ثالثة. لمزيد من التفاصيل، راجع سياسة الخصوصية.</p>
+      </details>
+      <details>
+        <summary>لدي اقتراح أو وجدت خطأ، كيف أرسله؟</summary>
+        <p>نرحّب بكل ملاحظاتكم! راسلونا عبر تيليجرام أو البريد الإلكتروني المذكورين في قسم "الدعم والتواصل"، وسيتم أخذ اقتراحاتكم بعين الاعتبار في التحديثات القادمة.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-row">
+      <div class="brand">
+        <svg class="logo-mark" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="40" height="40" rx="11" fill="#15181c"/>
+          <path d="M13 29V11h7.5c4 0 6.5 2.3 6.5 6s-2.5 6-6.5 6H17v6H13Zm4-9h3c1.8 0 3-1 3-3s-1.2-3-3-3h-3v6Z" fill="#f5b700"/>
+        </svg>
+        <span>permis dz</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://sites.google.com/view/privacy-policy--this-applicati/accueil" target="_blank" rel="noopener">سياسة الخصوصية</a>
+        <a href="https://t.me/z_er_2" target="_blank" rel="noopener">تيليجرام</a>
+        <a href="mailto:permisdz.support@gmail.com">البريد الإلكتروني</a>
+        <a href="https://play.google.com/store/apps/details?id=dz.fynex" target="_blank" rel="noopener">Google Play</a>
+      </div>
+    </div>
+    <div class="footer-note">© 2026 permis dz — جميع الحقوق محفوظة. صُمم بـ ♥ لخدمة سائقي الجزائر المستقبليين.</div>
+  </div>
+</footer>
+
+</body>
+</html>
